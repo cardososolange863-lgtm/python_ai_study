@@ -8,18 +8,22 @@ class Node:
         self.grad = 0.0
         self.parents = []
 
+    def backward_step(self):  # 实现反向传播
+        for parent, local_grad in self.parents:
+            return parent * local_grad
+
 
 def add(x, y):
     add_node = Node(x.data + y.data)
-    add_node.parents.append(x)
-    add_node.parents.append(y)
+    add_node.parents.append((x, 1))
+    add_node.parents.append((y, 1))
     return add_node
 
 
 def multiply(x, y):
     mul_node = Node(x.data * y.data)
-    mul_node.parents.append(x)
-    mul_node.parents.append(y)
+    mul_node.parents.append((x, y.data))
+    mul_node.parents.append((y, x.data))
     return mul_node
 
 
