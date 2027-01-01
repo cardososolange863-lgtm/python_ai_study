@@ -19,7 +19,6 @@ def dfs_node(a):
     for item in a.parents:
         dfs_node(item)
 
-
 if __name__ == "__main__":
     L = Node("L")
     a = Node("a")
