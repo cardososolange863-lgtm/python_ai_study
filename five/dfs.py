@@ -7,7 +7,9 @@ class Node:
         self.is_check = 0
         self.name = name
 
+
 look_parent = []
+
 
 def dfs_node(a):
     if a.is_check == 1:
@@ -17,13 +19,8 @@ def dfs_node(a):
     look_parent.append((a.name, a.is_check))
     # dfs_node(a.parents[0])  ### 现在 遍历不到其他节点的关键问题是在这里， 现在这里只取了第一个 所以 我们应该改为for
     for item in a.parents:
-        if len(item.parents) != 0:
-            if (item.name, 1) not in look_parent:
-                dfs_node(item)
-        else:
-            if (item.name, 1) not in look_parent:
-                item.is_check = 1
-                look_parent.append((item.name, item.is_check))
+        dfs_node(item)
+
 
 if __name__ == "__main__":
     L = Node("L")
