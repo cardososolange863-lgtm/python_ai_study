@@ -7,9 +7,7 @@ class Node:
         self.is_check = 0
         self.name = name
 
-
 look_parent = []
-
 
 def dfs_node(a):
     if a.is_check == 1:
