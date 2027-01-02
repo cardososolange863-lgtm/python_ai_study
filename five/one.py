@@ -30,4 +30,10 @@ c = Node(1.0)
 
 z = add(w, c)
 a = multiply(z, z)
-L = add(z, a)
+# L = add(z, a)
+# L.grad = 1
+# L.backward_step()
+a.grad = 1
+a.backward_step()
+
+print(a)

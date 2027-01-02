@@ -14,10 +14,10 @@ def dfs_node(a):
         return
     # 先看传入 的 节点的parent 有没有 元素 如果有的话 就一直去遍历 直到 没有 然后回退到上一级去看 parents 中有没有别的
     a.is_check = 1
-    look_parent.append((a.name, a.is_check))
     # dfs_node(a.parents[0])  ### 现在 遍历不到其他节点的关键问题是在这里， 现在这里只取了第一个 所以 我们应该改为for
     for item in a.parents:
         dfs_node(item)
+    look_parent.append((a.name, a.is_check))
 
 if __name__ == "__main__":
     L = Node("L")
@@ -25,8 +25,8 @@ if __name__ == "__main__":
     z = Node("z")
     w = Node("w")
     c = Node("c")
-    L.parents.append(a)
     L.parents.append(z)
+    L.parents.append(a)
     a.parents.append(z)
     z.parents.append(w)
     z.parents.append(c)
